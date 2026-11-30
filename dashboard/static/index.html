@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🛡️ Cowrie Honeypot SOC — Raspberry Pi 5</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/static/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <span class="pulse-radar"></span>
+      <h1>COWRIE SOC // CYBER DEFENSE</h1>
+      <span class="badge">RPi 5 TRAP</span>
+    </div>
+    <div class="header-right">
+      <span class="status-indicator">● LIVE MONITORING</span>
+      <button id="simulateBtn" class="btn-simulate">⚡ SIMULATE INTRUSION</button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <!-- Stat Cards -->
+    <section class="stats-grid">
+      <div class="card stat-card">
+        <span class="stat-label">TOTAL ATTACK ATTEMPTS</span>
+        <h2 id="totalAttempts" class="stat-value text-cyan">0</h2>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-label">UNIQUE ATTACKER IPS</span>
+        <h2 id="uniqueIps" class="stat-value text-amber">0</h2>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-label">COMPROMISED (FAKES)</span>
+        <h2 id="successLogins" class="stat-value text-crimson">0</h2>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-label">ACTIVE TRAP PORTS</span>
+        <h2 class="stat-value text-green">2224 / 2223</h2>
+      </div>
+    </section>
+
+    <!-- World Attack Map -->
+    <section class="card map-section">
+      <div class="card-header">
+        <h3>🌍 GLOBAL ATTACK MAP (REAL-TIME GEOLOCATION)</h3>
+      </div>
+      <div id="map"></div>
+    </section>
+
+    <!-- Analytics Charts & Top Stats -->
+    <section class="charts-grid">
+      <div class="card">
+        <div class="card-header">
+          <h3>👤 TOP TARGETED USERNAMES</h3>
+        </div>
+        <ul id="topUsernames" class="intel-list"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>🔑 TOP ATTEMPTED PASSWORDS</h3>
+        </div>
+        <ul id="topPasswords" class="intel-list"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>💻 TOP MALICIOUS COMMANDS</h3>
+        </div>
+        <ul id="topCommands" class="intel-list"></ul>
+      </div>
+    </section>
+
+    <!-- Live Terminal Activity Feed -->
+    <section class="card feed-section">
+      <div class="card-header">
+        <h3>⚡ LIVE ATTACK INTRUSION LOG</h3>
+        <span class="live-tag">AUTO-REFRESH 3s</span>
+      </div>
+      <div class="table-container">
+        <table class="log-table">
+          <thead>
+            <tr>
+              <th>TIME</th>
+              <th>EVENT</th>
+              <th>ORIGIN IP</th>
+              <th>LOCATION</th>
+              <th>PAYLOAD / CREDENTIALS</th>
+            </tr>
+          </thead>
+          <tbody id="eventsBody">
+            <tr>
+              <td colspan="5" class="text-center text-muted">Awaiting incoming connections on ports 2224/2223...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

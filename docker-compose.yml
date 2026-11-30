@@ -1,0 +1,32 @@
+services:
+  cowrie:
+    image: cowrie/cowrie:latest
+    container_name: honeypot-cowrie
+    restart: unless-stopped
+    ports:
+      - "2224:2222"   # SSH Honeypot
+      - "2223:2223"   # Telnet Honeypot
+    volumes:
+      - ./config/cowrie.cfg:/cowrie/cowrie-git/etc/cowrie.cfg:ro
+      - cowrie_logs:/cowrie/cowrie-git/var/log/cowrie
+      - cowrie_tty:/cowrie/cowrie-git/var/lib/cowrie/tty
+      - cowrie_downloads:/cowrie/cowrie-git/var/lib/cowrie/downloads
+
+  dashboard:
+    build:
+      context: ./dashboard
+    container_name: honeypot-dashboard
+    restart: unless-stopped
+    environment:
+      - COWRIE_LOG_PATH=/logs/cowrie.json
+    ports:
+      - "8088:8088"
+    volumes:
+      - cowrie_logs:/logs:ro
+    depends_on:
+      - cowrie
+
+volumes:
+  cowrie_logs:
+  cowrie_tty:
+  cowrie_downloads:
